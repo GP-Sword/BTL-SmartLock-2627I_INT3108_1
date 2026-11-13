@@ -148,8 +148,8 @@ void Actuator_Process(void)
 void Actuator_OnToneTick(void)
 {
 #if BUZZER_ACTIVE
-    /* Còi chủ động (board thật): chỉ cần giữ mức */
-    BUZZER_GPIO_Port->BSRR = s_toneOn ? BUZZER_Pin : ((uint32_t)BUZZER_Pin << 16u);
+    /* Còi chủ động kích mức THẤP (board thật): kêu khi PB1 = 0 V, im khi PB1 = 3.3 V */
+    BUZZER_GPIO_Port->BSRR = s_toneOn ? ((uint32_t)BUZZER_Pin << 16u) : BUZZER_Pin;
 #else
     /* wokwi-buzzer cần sóng vuông: đảo chân 4 kHz -> tiếng 2 kHz */
     if (s_toneOn) {
